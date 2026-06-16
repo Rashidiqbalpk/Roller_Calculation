@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculation Form - Bismillah Rubber Industries</title>
+  <!-- Mobile screen ke liye viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 10px;
+      background: linear-gradient(to right, #f0f8ff, #e6f7ff);
+    }
+    h2 {
+      text-align: center;
+      color: #004080;
+      background-color: #cce7ff;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 20px;
+    }
+    h3 {
+      text-align: center;
+      color: #0066cc;
+      margin-top: 5px;
+      font-size: 16px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 10px auto;
+      background-color: #ffffff;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    th {
+      background-color: #004080;
+      color: white;
+      padding: 8px;
+    }
+    td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      text-align: center;
+    }
+    input {
+      width: 95%;
+      padding: 5px;
+      border: 1px solid #004080;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .result {
+      font-weight: bold;
+      color: #0066cc;
+    }
+    .amount-row {
+      background-color: #ffe6e6; /* light red background */
+      font-weight: bold;
+      font-size: 16px;
+      color: #cc0000;
+    }
+    button {
+      display: block;
+      margin: 15px auto;
+      padding: 10px;
+      width: 95%;
+      background-color: #004080;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0066cc;
+    }
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: #004080;
+      background-color: #cce7ff;
+      padding: 8px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+    footer a {
+      color: #004080;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Calculation Form</h2>
+  <h3>(Bismillah Rubber Industries)</h3>
+
+  <table>
+    <tr>
+      <th>Parameter</th>
+      <th>Value (mm)</th>
+      <th>Value (inch)</th>
+      <th>Result</th>
+    </tr>
+    <!-- Dia Row -->
+    <tr>
+      <td>Dia</td>
+      <td><input type="number" id="diaMM" value="0"></td>
+      <td><input type="number" id="diaInch" value="0"></td>
+      <td class="result" id="diaResult"></td>
+    </tr>
+    <!-- Length Row -->
+    <tr>
+      <td>Length</td>
+      <td><input type="number" id="lenMM" value="0"></td>
+      <td><input type="number" id="lenInch" value="0"></td>
+      <td class="result" id="lenResult"></td>
+    </tr>
+    <!-- Pai Formula Row -->
+    <tr>
+      <td>Pai Formula</td>
+      <td></td>
+      <td></td>
+      <td class="result">3.14</td>
+    </tr>
+    <!-- Sq-inch Row -->
+    <tr>
+      <td>Sq-inch</td>
+      <td></td>
+      <td></td>
+      <td class="result" id="sqResult"></td>
+    </tr>
+    <!-- Rate sq/inch Row -->
+    <tr>
+      <td>Rate sq/inch</td>
+      <td></td>
+      <td></td>
+      <td><input type="number" id="rateSqInch" value="0"></td>
+    </tr>
+    <!-- Amount Row (Highlighted) -->
+    <tr class="amount-row">
+      <td>Amount</td>
+      <td></td>
+      <td></td>
+      <td id="amountResult"></td>
+    </tr>
+  </table>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <footer>
+    Contact Number: Rashid Iqbal +923003372851 | 
+    Facebook: <a href="https://facebook.com/Rashidiqbalpk" target="_blank">facebook.com/Rashidiqbalpk</a> | 
+    WhatsApp: +923003372851 
+    <br><br>
+    LinkedIn: <a href="https://www.linkedin.com/in/rashid-iqbal-ab94a2416/" target="_blank">
+    https://www.linkedin.com/in/rashid-iqbal-ab94a2416/</a>
+  </footer>
+
+  <script>
+    function calculate() {
+      let diaMM = parseFloat(document.getElementById("diaMM").value);
+      let diaInch = parseFloat(document.getElementById("diaInch").value);
+      let lenMM = parseFloat(document.getElementById("lenMM").value);
+      let lenInch = parseFloat(document.getElementById("lenInch").value);
+      let rateSqInch = parseFloat(document.getElementById("rateSqInch").value);
+
+      // Dia logic
+      let diaResult;
+      if (diaInch > 0) {
+        diaResult = diaInch;
+      } else {
+        diaResult = diaMM / 25.4;
+      }
+      diaResult = truncate2(diaResult);
+      document.getElementById("diaResult").innerHTML = diaResult.toFixed(2);
+
+      // Length logic
+      let lenResult;
+      if (lenInch > 0) {
+        lenResult = lenInch;
+      } else {
+        lenResult = lenMM / 25.4;
+      }
+      lenResult = truncate2(lenResult);
+      document.getElementById("lenResult").innerHTML = lenResult.toFixed(2);
+
+      // Sq-inch calculation: DiaResult × LenResult × 3.14
+      let sqResult = diaResult * lenResult * 3.14;
+      sqResult = truncate2(sqResult);
+      document.getElementById("sqResult").innerHTML = sqResult.toFixed(2);
+
+      // Amount calculation: Sq-inch × Rate sq/inch
+      let amount = sqResult * rateSqInch;
+      amount = truncate2(amount);
+
+      // Format amount with commas (200,000,000 style)
+      document.getElementById("amountResult").innerHTML = amount.toLocaleString();
+    }
+
+    // Helper function: truncate to 2 decimals (no rounding)
+    function truncate2(num) {
+      return Math.floor(num * 100) / 100;
+    }
+  </script>
+</body>
+</html>
